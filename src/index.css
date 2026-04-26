@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0f1729] text-white;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f1729;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e3a5f;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply bg-[#1a2744] border border-[#1e3a5f] rounded-xl p-4;
+  }
+  .section-title {
+    @apply text-sm font-semibold text-blue-300 mb-3 flex items-center gap-2;
+  }
+  .chart-container {
+    @apply bg-[#1a2744] border border-[#1e3a5f] rounded-xl p-4;
+  }
+  .badge {
+    @apply text-xs px-2 py-0.5 rounded-full;
+  }
+  .tab-btn {
+    @apply px-4 py-1.5 rounded-lg text-sm font-medium transition-all;
+  }
+  .tab-btn-active {
+    @apply bg-blue-600 text-white;
+  }
+  .tab-btn-inactive {
+    @apply text-gray-400 hover:text-white hover:bg-white/5;
+  }
+}
