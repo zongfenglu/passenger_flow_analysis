@@ -2,7 +2,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { useState } from 'react'
 import {
   Activity, BarChart2, Building2, DoorOpen, Grid3X3, Users,
-  ChevronDown, ChevronRight, Layers, Radio
+  ChevronDown, ChevronRight, Layers, Radio, X
 } from 'lucide-react'
 import clsx from 'clsx'
 
@@ -22,32 +22,44 @@ const menu = [
   },
 ]
 
-export default function Sidebar() {
+export default function Sidebar({ open, onClose }) {
   const location = useLocation()
-  const [open, setOpen] = useState({ precise: true })
+  const [openGroups, setOpenGroups] = useState({ precise: true })
 
   return (
-    <aside className="w-56 flex-shrink-0 bg-[#162036] border-r border-[#1e3a5f] flex flex-col">
+    <aside
+      className={clsx(
+        'w-56 flex-shrink-0 bg-[#162036] border-r border-[#1e3a5f] flex flex-col transition-transform duration-200',
+        'fixed lg:static inset-y-0 left-0 z-30',
+        open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+      )}
+    >
       {/* Logo */}
       <div className="h-14 flex items-center gap-2.5 px-4 border-b border-[#1e3a5f]">
         <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0">
           <Layers size={15} className="text-white" />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="text-sm font-bold text-white leading-tight">智慧客流</div>
           <div className="text-[10px] text-gray-400">SmartFlow Analytics</div>
         </div>
+        <button
+          onClick={onClose}
+          className="lg:hidden text-gray-500 hover:text-white transition-colors"
+        >
+          <X size={16} />
+        </button>
       </div>
 
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto py-3 px-2">
         {menu.map((group) => {
           const GroupIcon = group.icon
-          const isOpen = open[group.key]
+          const isOpen = openGroups[group.key]
           return (
             <div key={group.key} className="mb-1">
               <button
-                onClick={() => setOpen((s) => ({ ...s, [group.key]: !s[group.key] }))}
+                onClick={() => setOpenGroups((s) => ({ ...s, [group.key]: !s[group.key] }))}
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 transition-colors"
               >
                 <GroupIcon size={15} className="text-blue-400 flex-shrink-0" />
@@ -62,6 +74,7 @@ export default function Sidebar() {
                       <NavLink
                         key={item.key}
                         to={item.path}
+                        onClick={onClose}
                         className={({ isActive }) =>
                           clsx(
                             'flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium transition-all',
